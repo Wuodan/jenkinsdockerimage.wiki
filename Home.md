@@ -1,8 +1,8 @@
 # Jenkins Docker Image runs Docker on host
 The "[Official Jenkins Docker image](https://github.com/jenkinsci/docker#official-jenkins-docker-image)" works fine, but Jenkins can not start Docker in it without modifications:
-* Docker must be installed in the image
-* Jenkins user must be allowed to start Docker in the image
-* Docker socket must be mapped to the image
+* Docker must be installed in the container
+* Jenkins user must be allowed to start Docker in the container
+* Docker socket must be mapped to the container
 * Flag --privileged must be set
 
 This image contains the modifications for the first 2 issues, the others are solved by starting docker with:
@@ -58,13 +58,28 @@ View the container logs with:
     docker container logs jenkinsdockerimage
 You should see the unlock password.
 ### Jenkins data in Docker volume
-The jenkins_home Docker volume should be in _/var/lib/docker/volumes/jenkins_home/_data_.
+The jenkins_home Docker volume should be in /var/lib/docker/volumes/jenkins_home/_data.
 Thus you can see the unlock password with:
 
     cat /var/lib/docker/volumes/jenkins_home/_data/secrets/initialAdminPassword
+You can see where the Docker volume is with:
+
+    docker volume inspect jenkins_home
+## Setup Jenkins
+* Enter the initial password
+* Install recommended plugins
+* Create first admin user
+## Test Jenkins
+### Credentials
+*In Jenkins>Credentials, add a credential of:
+* kind _SSH Username with private key
+* Private Key: Enter directly
+This is important and I had some problems using ssh-key on Jenkins outside Docker.
+(enter directly broken, files on Jenkins master are not in /home/jenkins/.ssh)
+
+Add the public key to your Github account.
 
 
-
-The logs from the container can be viewed with:
+I had some problems with jenkins not-on-Docker (
 
     
