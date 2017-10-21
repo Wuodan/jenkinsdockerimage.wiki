@@ -7,7 +7,7 @@ The "[Official Jenkins Docker image](https://github.com/jenkinsci/docker#officia
 
 This image contains the modifications for the first 2 issues, the others are solved by starting docker with:
 
-    docker run -v /var/run/docker.sock:/var/run/docker.sock  --privileged
+    docker run -v /var/run/docker.sock:/var/run/docker.sock --privileged
 ## How-To
 This is on Fedora, commands may vary on other OS. Assume sudo.
 ### Install docker on host as service
@@ -27,4 +27,25 @@ This runs the docker image and opens a command line inside the image. Type:
 To run the hello-world image and close the container.
 
 You should not see any socket-permission-denied error!
+## Build the Docker image
+Grab the Dockerfile and navigate to the same folder. Then build with:
 
+    docker build -t jenkinsdockerimage .
+## Run the Jenkins image
+The full command could be:
+
+    docker run -d -v /var/run/docker.sock:/var/run/docker.sock --privileged -p 8080:8080 -p 50000:50000 -v jenkins_home:/var/jenkins_home --name jenkinsdockerimage jenkinsdockerimage
+  * -d
+    * detach: Run container in background and print container ID
+  * -v /var/run/docker.sock:/var/run/docker.sock
+    * bind/mount Docker socket
+  * --privileged
+    * Give extended privileges to this container
+  * -p 8080:8080 -p 50000:50000
+    * Publish ports for jenkins from container to host
+  * -v jenkins_home:/var/jenkins_home
+    * mount/persist Jenkins data folder as Docker volume named "jenkins_home"
+  * --name jenkinsdockerimage
+    * Name for the container
+  * jenkinsdockerimage
+    * The image
