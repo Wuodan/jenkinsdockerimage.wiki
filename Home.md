@@ -49,3 +49,22 @@ The full command could be:
     * Name for the container
   * jenkinsdockerimage
     * The image
+## Where is everything?
+### Jenkins
+Open a browser to <host>:8080. Once ready, it will ask for an unlock password. See below ...
+### Docker container logs
+View the container logs with:
+
+    docker container logs jenkinsdockerimage
+You should see the unlock password.
+### Jenkins data in Docker volume
+The jenkins_home Docker volume should be in _/var/lib/docker/volumes/jenkins_home/_data_.
+Thus you can see the unlock password with:
+
+    cat /var/lib/docker/volumes/jenkins_home/_data/secrets/initialAdminPassword
+
+
+
+The logs from the container can be viewed with:
+
+    
