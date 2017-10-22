@@ -12,11 +12,22 @@ This image contains the modifications for the first 2 issues, you need to create
 
 ## How-To
 This is on Fedora, commands may vary on other OS. Assume sudo.
+
 ### Install docker on host as service
 
     yum install docker
     systemctl start docker
     systemctl enable docker
+
+### Create docker group on host
+
+    groupadd docker
+    newgrp docker
+
+Restart Docker and check if the Docker socket is owned by group docker (was root):
+
+    systemctl restart docker
+    ls -alh /var/run/docker.sock
 
 ### Test calling host docker from inside container
 Save yourself some trouble and test this!
