@@ -68,6 +68,15 @@ The full command could be:
   * jenkinsdockerimage
     * The image
 
+### Test if Jenkins user in image can run docker
+Again, save yourself some time, this has to work. Also helps when debugging.
+
+Enter the container and try to run docker as jenkins user without sudo:
+
+    docker exec -u 0 -it jenkinsdockerimage bash
+    su jenkins
+    
+
 ## Where is everything?
 
 ### Jenkins
