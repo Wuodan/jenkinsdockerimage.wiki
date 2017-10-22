@@ -8,6 +8,7 @@ The "[Official Jenkins Docker image](https://github.com/jenkinsci/docker#officia
 This image contains the modifications for the first 2 issues, the others are solved by starting docker with:
 
     docker run -v /var/run/docker.sock:/var/run/docker.sock --privileged
+
 ## How-To
 This is on Fedora, commands may vary on other OS. Assume sudo.
 ### Install docker on host as service
@@ -15,22 +16,27 @@ This is on Fedora, commands may vary on other OS. Assume sudo.
     yum install docker
     systemctl start docker
     systemctl enable docker
+
 ### Test calling host docker from inside container
 Save yourself some trouble and test this!
 
 Start the docker image on docker and from inside that container start another docker container.
 
     docker run -v /var/run/docker.sock:/var/run/docker.sock --privileged -ti docker
+
 This runs the docker image and opens a command line inside the image. Type:
 
     docker run hello-world; exit
+
 To run the hello-world image and close the container.
 
 You should not see any socket-permission-denied error!
+
 ## Build the Docker image
 Grab the Dockerfile and navigate to the same folder. Then build with:
 
     docker build -t jenkinsdockerimage .
+
 ## Run the Jenkins image
 The full command could be:
 
@@ -49,14 +55,18 @@ The full command could be:
     * Name for the container
   * jenkinsdockerimage
     * The image
+
 ## Where is everything?
+
 ### Jenkins
 Open a browser to <host>:8080. Once ready, it will ask for an unlock password. See below ...
+
 ### Docker container logs
 View the container logs with:
 
     docker container logs jenkinsdockerimage
 You should see the unlock password.
+
 ### Jenkins data in Docker volume
 The jenkins_home Docker volume should be in /var/lib/docker/volumes/jenkins_home/_data.
 Thus you can see the unlock password with:
@@ -65,21 +75,29 @@ Thus you can see the unlock password with:
 You can see where the Docker volume is with:
 
     docker volume inspect jenkins_home
+
 ## Setup Jenkins
 * Enter the initial password
 * Install recommended plugins
 * Create first admin user
+
 ## Test Jenkins
+
 ### Credentials
-*In Jenkins>Credentials, add a credential of:
+*In Jenkins > Credentials, add a credential of:
 * kind _SSH Username with private key
 * Private Key: Enter directly
+
 This is important and I had some problems using ssh-key on Jenkins outside Docker.
-(enter directly broken, files on Jenkins master are not in /home/jenkins/.ssh)
+("enter directly" broken, files on Jenkins master are not in /home/jenkins/.ssh)
 
 Add the public key to your Github account.
 
-
-I had some problems with jenkins not-on-Docker (
+### First Pipeline: Run Docker from Jenkins
+Test the ssh-key and test if Jenkins can run Docker from this repo:
+1. Go to Jenkins Dashboard > New Item
+1. Name item: jenkinsdockerimage
+1. Select "MultibranchPipeline" and OK
+1. Add Source > Git
 
     
