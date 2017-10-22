@@ -1,11 +1,12 @@
 # Jenkins Docker Image runs Docker on host
 The "[Official Jenkins Docker image](https://github.com/jenkinsci/docker#official-jenkins-docker-image)" works fine, but Jenkins can not start Docker in it without modifications:
 * Docker must be installed in the container
-* Jenkins user must be allowed to start Docker in the container
+* Jenkins user must be allowed to start Docker in the container (in group docker)
+* Docker socket on host must belong to group docker on host (create group docker on host)
 * Docker socket must be mapped to the container
 * Flag --privileged must be set
 
-This image contains the modifications for the first 2 issues, the others are solved by starting docker with:
+This image contains the modifications for the first 2 issues, you need to create a group "docker" on the host. Then start the image with these parameters to address the last 2 issues.:
 
     docker run -v /var/run/docker.sock:/var/run/docker.sock --privileged
 
