@@ -99,5 +99,25 @@ Test the ssh-key and test if Jenkins can run Docker from this repo:
 1. Name item: jenkinsdockerimage
 1. Select "MultibranchPipeline" and OK
 1. Add Source > Git
+1. Enter this repository: git@github.com:Wuodan/jenkinsdockerimage.git
+1. Select the created ssh credentials
+1. Click save
+
+**Scan Multibranch Pipeline Log**
+You should see the _Scan Multibranch Pipeline Log_. Verify that the ssh authentication and the download were successful.
+
+**Build Log**
+
+## Debugging
+Enter the Jenkins Docker image as root with:
+
+    docker exec -u 0 -it jenkinsdockerimagebash
+
+From there, switch to the jenkins user and test if it can run Docker
+
+    su jenkins
+    sudo docker run hello-world; exit
+    exit
+    docker run hello-world && exit
 
     
