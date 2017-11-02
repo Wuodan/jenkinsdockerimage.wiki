@@ -1,14 +1,25 @@
 # Jenkins Docker Image runs Docker on host
 The "[Official Jenkins Docker image](https://github.com/jenkinsci/docker#official-jenkins-docker-image)" works fine, but Jenkins can not start Docker in it without modifications:
-* Docker must be installed in the container
-* Jenkins user must be allowed to start Docker in the container (in group docker)
 * Docker socket on host must belong to group docker on host (create group docker on host)
-* Docker socket must be mapped to the container
-* Flag --privileged must be set
+* Docker socket on host must be mapped to the container
+* Docker container must run with --privileged flag
+* Docker must be installed in the container
+* Jenkins user must be allowed to start Docker in the container (in a group with same GID as docker gorup on host)
 
-This image contains the modifications for the first 2 issues, you need to create a group "docker" on the host. Then start the image with these parameters to address the last 2 issues.:
+Quite a few if you ask me - and I did not find a tutorial that covers all points!
 
-    docker run -v /var/run/docker.sock:/var/run/docker.sock --privileged
+These are the reasons for this small project: Provide an image that contains everything possible and a tutorial on the things that have to be configured outside the Docker image.
+
+## Quick start:
+These are the minimal steps to get the image running:
+  * On the host: Create a docker group, then restart Docker
+    * /var/run/docker.sock must now run with the docker group.
+  * Run the Docker image with these 2 additional parameters:
+    * --privileged
+    * -v /var/run/docker.sock:/var/run/docker.sock
+
+Example of full run-command:
+    docker run -d  -v /var/run/docker.sock:/var/run/docker.sock --privileged -p 8080:8080 -p 50000:50000 -v jenkins_home:/var/jenkins_home --name jenkinsdockerimage jenkinsdockerimage
 
 ## How-To
 This is on Fedora, commands may vary on other OS. Assume sudo.
