@@ -86,7 +86,9 @@ Enter the container and try to run docker as jenkins user without sudo:
 
     docker exec -u 0 -it jenkinsdockerimage bash
     su jenkins
-    
+    docker run hello-world
+    exit
+    exit    
 
 ## Where is everything?
 
