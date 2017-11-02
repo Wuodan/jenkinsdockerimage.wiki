@@ -8,7 +8,7 @@ The "[Official Jenkins Docker image](https://github.com/jenkinsci/docker#officia
 
 Quite a few if you ask me - and I did not find a tutorial that covers all points!
 
-These are the reasons for this small project: Provide an image that contains everything possible and a tutorial on the things that have to be configured outside the Docker image.
+These are the reasons for this small project: Provide an image that contains everything possible and a tutorial on what has to be configured outside the Docker image.
 
 ## Quick start:
 These are the minimal steps to get the image running:
